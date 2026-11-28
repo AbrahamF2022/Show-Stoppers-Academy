@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Classic Media Pass - Show Stoppers Academy</title>
+    <meta name="description" content="Request a media pass for the Show Stoppers Academy x TMT 4th Annual Holiday Classic, December 26–28.">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { primary: { 600: '#dc2626', 700: '#b91c1c' }, secondary: { 600: '#d97706', 700: '#b45309' } },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Poppins', 'system-ui', 'sans-serif'] }
+            }}
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-900 bg-gray-50">
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="/index.html" class="font-display font-bold text-lg">Show Stoppers Academy</a>
+            <a href="/holiday-classic-teams.html" class="text-sm font-semibold text-primary-700">Team registration</a>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-4 py-10">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary-700 mb-2">SSA x TMT</p>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl mb-3">Holiday Classic media pass</h1>
+        <p class="text-gray-600 mb-8">December 26, 27, and 28 at 250 West 127th Street, New York, NY 10027. Submit this form to request a credential. A staff member will confirm your pass.</p>
+        <form id="media-form" class="bg-white rounded-3xl shadow-xl p-6 sm:p-8 space-y-5">
+            <input type="hidden" name="_subject" value="Holiday Classic media pass request">
+            <label class="block"><span class="font-semibold">Full name</span><input required name="Name" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Outlet or organization</span><input required name="Outlet" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Role</span>
+                <select required name="Role" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3">
+                    <option value="">Choose a role</option>
+                    <option>Photographer</option>
+                    <option>Videographer</option>
+                    <option>Reporter</option>
+                    <option>Social media</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <label class="block"><span class="font-semibold">Email</span><input required type="email" name="Email" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+                <label class="block"><span class="font-semibold">Phone</span><input required type="tel" name="Phone" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            </div>
+            <fieldset>
+                <legend class="font-semibold mb-2">Dates you need access</legend>
+                <div class="flex flex-col gap-2 text-gray-700">
+                    <label class="flex gap-2"><input type="checkbox" name="Dates" value="December 26"> December 26</label>
+                    <label class="flex gap-2"><input type="checkbox" name="Dates" value="December 27"> December 27</label>
+                    <label class="flex gap-2"><input type="checkbox" name="Dates" value="December 28"> December 28</label>
+                </div>
+            </fieldset>
+            <label class="block"><span class="font-semibold">Number of passes</span><input required type="number" min="1" name="Number of passes" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Website or Instagram</span><input name="Website or Instagram" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">What you plan to cover</span><textarea required name="Coverage" rows="4" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></textarea></label>
+            <label class="flex gap-3 items-start text-sm text-gray-700"><input required type="checkbox" name="Credential agreement" value="Agreed to follow staff direction and wear the credential." class="mt-1"><span>I agree to follow event staff direction and to wear the credential while inside the gym.</span></label>
+            <button type="submit" class="w-full bg-primary-600 text-white py-3 rounded-xl font-semibold hover:bg-primary-700">Request media pass</button>
+        </form>
+        <p id="form-status" class="mt-4 text-gray-700" role="status"></p>
+    </main>
+    <script>
+        document.getElementById('media-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const button = form.querySelector('button');
+            const status = document.getElementById('form-status');
+            const data = Object.fromEntries(new FormData(form).entries());
+            data.Dates = [...form.querySelectorAll('input[name="Dates"]:checked')].map((box) => box.value).join(', ');
+            if (!data.Dates) {
+                status.textContent = 'Choose at least one date.';
+                return;
+            }
+            button.disabled = true;
+            status.textContent = 'Sending…';
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/info@showstoppersacademy.org', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email })
+                });
+                const body = await response.json();
+                if (!response.ok || body.success === false || body.success === 'false') {
+                    throw new Error(body.message || 'Send failed');
+                }
+                form.classList.add('hidden');
+                status.textContent = 'Received. A Show Stoppers staff member will confirm the pass at ' + data.Email + '.';
+            } catch (error) {
+                button.disabled = false;
+                status.textContent = 'We could not send that just now. Email info@showstoppersacademy.org and we will set up your pass.';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -208,79 +208,34 @@
                     </button>
                 </div>
                 <div x-show="activeTab === 'holiday'" x-transition>
-                    <p class="text-secondary-600 font-semibold tracking-wide mb-2 uppercase">Show Stoppers Academy Presents</p>
-                    <h2 class="font-display font-bold text-3xl lg:text-4xl text-gray-900 mb-2">Holiday Showcase</h2>
-                    <p class="text-lg text-gray-600">Join us for special seasonal events and tournaments that bring our community together.</p>
+                    <p class="text-secondary-600 font-semibold tracking-wide mb-2 uppercase">SSA x TMT</p>
+                    <h2 class="font-display font-bold text-3xl lg:text-4xl text-gray-900 mb-2">4th Annual Holiday Classic</h2>
+                    <p class="text-lg text-gray-600">December 26, 27, and 28 · 6th, 7th, and 8th grade · 250 West 127th Street, New York, NY 10027</p>
                 </div>
                 <div x-show="activeTab === 'thanksgiving'" x-transition>
                     <p class="text-primary-600 font-semibold tracking-wide mb-2 uppercase">Show Stoppers Academy Presents</p>
                     <h2 class="font-display font-bold text-3xl lg:text-4xl text-gray-900 mb-2">Our 1st Annual Thanksgiving Camp</h2>
-                    <p class="text-lg text-gray-600">Keep your child active, learning, and having fun during the holiday break while preparing for the Thanksgiving feast.</p>
+                    <p class="text-lg text-gray-600">Details coming soon.</p>
                 </div>
             </div>
 
             <!-- Holiday Showcase Tab Content -->
             <div x-show="activeTab === 'holiday'" x-transition class="bg-white rounded-3xl px-8 pt-8 pb-8 lg:px-12 lg:pt-12 lg:pb-8 shadow-2xl border border-secondary-100/60" data-animate="fade" data-delay="300">
-                <div>
-                    <h4 class="font-display font-semibold text-xl text-gray-900 mb-4">Registration</h4>
-                    <div class="rounded-2xl border border-secondary-200 bg-gradient-to-br from-secondary-50/60 to-white p-10 sm:p-14 text-center shadow-inner">
-                        <p class="text-sm font-semibold uppercase tracking-widest text-secondary-600 mb-3">Registration Closed</p>
-                        <h5 class="font-display font-bold text-2xl sm:text-3xl text-gray-900 mb-3">Coming Soon</h5>
-                        <p class="text-gray-600 max-w-md mx-auto mb-6">Holiday Showcase registration is currently closed. Check back soon or contact us to join the interest list.</p>
-                        <a href="/contact.html" class="inline-flex items-center justify-center bg-secondary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-700 transition-colors">Contact Us</a>
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <img src="holiday-classic.jpg" alt="4th Annual Holiday Classic flyer, December 26 to 28 at 250 West 127th Street" class="w-full rounded-2xl bg-black object-contain max-h-[640px]">
+                    <div>
+                        <h4 class="font-display font-semibold text-xl text-gray-900 mb-3">Register</h4>
+                        <p class="text-gray-600 mb-6">Six teams per division. The top four teams make the playoffs. A staff member will confirm your spot and payment after you submit.</p>
+                        <div class="flex flex-col gap-3">
+                            <a href="/holiday-classic-teams.html" class="inline-flex items-center justify-center bg-secondary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-700 transition-colors">Team registration</a>
+                            <a href="/holiday-classic-media.html" class="inline-flex items-center justify-center border-2 border-secondary-600 text-secondary-700 px-6 py-3 rounded-xl font-semibold hover:bg-secondary-600 hover:text-white transition-colors">Media pass</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Thanksgiving Camp Tab Content -->
             <div x-show="activeTab === 'thanksgiving'" x-transition class="bg-white rounded-3xl p-8 lg:p-12 shadow-2xl border border-primary-100/60" data-animate="fade" data-delay="300">
-                <div class="grid lg:grid-cols-2 gap-10 mb-10">
-                    <div class="space-y-6">
-                        <div class="p-5 rounded-2xl border border-gray-100 bg-white/60">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-1">Dates</h3>
-                            <p class="text-gray-600 text-base">November 24th – November 26th</p>
-                        </div>
-                        <div class="p-5 rounded-2xl border border-gray-100 bg-white/60">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-1">Time</h3>
-                            <p class="text-gray-600 text-base">10:00 A.M. – 3:00 P.M.</p>
-                        </div>
-                        <div class="p-5 rounded-2xl border border-gray-100 bg-white/60">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-1">Location</h3>
-                            <p class="text-gray-600 text-base leading-relaxed">
-                                KIPP Infinity<br>
-                                625 West 133rd Street &amp; Broadway<br>
-                                New York, NY
-                            </p>
-                        </div>
-                        <div class="p-5 rounded-2xl border border-gray-100 bg-white/60">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-1">Meals</h3>
-                            <p class="text-gray-600 text-base">Nutritious meals are provided daily for every athlete.</p>
-                        </div>
-                    </div>
-                    <div class="space-y-6">
-                        <div class="rounded-2xl border border-primary-100 p-6 bg-primary-50/40">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-3">Camp Includes</h3>
-                            <ul class="space-y-2 text-gray-700">
-                                <li class="flex items-start">
-                                    <span class="text-primary-500 mr-2 mt-0.5">•</span>
-                                    <span>Show Stoppers Academy T-Shirt</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span class="text-primary-500 mr-2 mt-0.5">•</span>
-                                    <span>Skills &amp; drills training</span>
-                                </li>
-                                <li class="flex items-start">
-                                    <span class="text-primary-500 mr-2 mt-0.5">•</span>
-                                    <span>Competitive scrimmage games</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="rounded-2xl border border-secondary-100 p-6 bg-secondary-50/40">
-                            <h3 class="font-display font-semibold text-lg text-gray-900 mb-2">What to Expect</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">A high-energy camp focused on skill building, scrimmages, meals, and team culture — details shared when registration reopens.</p>
-                        </div>
-                    </div>
-                </div>
                 <div>
                     <h4 class="font-display font-semibold text-xl text-gray-900 mb-4">Registration</h4>
                     <div class="rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50/60 to-white p-10 sm:p-14 text-center shadow-inner">

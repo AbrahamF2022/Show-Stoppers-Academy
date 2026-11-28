@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Classic Team Registration - Show Stoppers Academy</title>
+    <meta name="description" content="Register a team for the Show Stoppers Academy x TMT 4th Annual Holiday Classic, December 26–28 in New York.">
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { primary: { 600: '#dc2626', 700: '#b91c1c' }, secondary: { 600: '#d97706', 700: '#b45309' } },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Poppins', 'system-ui', 'sans-serif'] }
+            }}
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-900 bg-gray-50">
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="/index.html" class="font-display font-bold text-lg">Show Stoppers Academy</a>
+            <a href="/holiday-classic-media.html" class="text-sm font-semibold text-primary-700">Media pass</a>
+        </div>
+    </header>
+    <main class="max-w-3xl mx-auto px-4 py-10">
+        <p class="text-sm font-semibold uppercase tracking-widest text-primary-700 mb-2">SSA x TMT</p>
+        <h1 class="font-display font-bold text-3xl sm:text-4xl mb-3">Holiday Classic team registration</h1>
+        <p class="text-gray-600 mb-2">December 26, 27, and 28 · 6th, 7th, and 8th grade</p>
+        <p class="text-gray-600 mb-8">250 West 127th Street, New York, NY 10027. Six teams per division. The top four make the playoffs. A staff member will confirm your spot and payment after this form arrives.</p>
+        <form id="team-form" class="bg-white rounded-3xl shadow-xl p-6 sm:p-8 space-y-5">
+            <input type="hidden" name="_subject" value="Holiday Classic team registration">
+            <label class="block"><span class="font-semibold">Team name</span><input required name="Team name" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Division</span>
+                <select required name="Division" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3">
+                    <option value="">Choose a grade</option>
+                    <option>6th grade</option>
+                    <option>7th grade</option>
+                    <option>8th grade</option>
+                </select>
+            </label>
+            <label class="block"><span class="font-semibold">Number of players</span><input required type="number" min="1" name="Number of players" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Head coach first and last name</span><input required name="Head coach" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <label class="block"><span class="font-semibold">Head coach phone</span><input required type="tel" name="Head coach phone" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+                <label class="block"><span class="font-semibold">Head coach email</span><input required type="email" name="Email" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            </div>
+            <label class="block"><span class="font-semibold">Assistant coach first and last name</span><input name="Assistant coach" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Assistant coach phone</span><input type="tel" name="Assistant coach phone" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="block"><span class="font-semibold">Street address</span><input required name="Street address" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <label class="block"><span class="font-semibold">City</span><input required name="City" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+                <label class="block"><span class="font-semibold">State</span><input required name="State" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+                <label class="block"><span class="font-semibold">Postal code</span><input required name="Postal code" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            </div>
+            <label class="block"><span class="font-semibold">Team Instagram or Facebook</span><input name="Team social" class="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3"></label>
+            <label class="flex gap-3 items-start text-sm text-gray-700"><input required type="checkbox" name="Cancellation policy" value="Agreed. No refunds. Credit to a future Show Stoppers event if we cannot attend." class="mt-1"><span>I agree this is my electronic signature. I consent to the cancellation policy: no refunds. If the team cannot attend, the fee is credited to a future Show Stoppers Academy event.</span></label>
+            <label class="flex gap-3 items-start text-sm text-gray-700"><input required type="checkbox" name="Waiver" value="Agreed to the waiver and release of liability." class="mt-1"><span>I have read, understand, and agree to the waiver and release of liability.</span></label>
+            <label class="flex gap-3 items-start text-sm text-gray-700"><input required type="checkbox" name="Photo release" value="Agreed to the photo and video release." class="mt-1"><span>I have read, understand, and agree to the photo and video release.</span></label>
+            <button type="submit" class="w-full bg-primary-600 text-white py-3 rounded-xl font-semibold hover:bg-primary-700">Submit team registration</button>
+        </form>
+        <p id="form-status" class="mt-4 text-gray-700" role="status"></p>
+    </main>
+    <script>
+        document.getElementById('team-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const button = form.querySelector('button');
+            const status = document.getElementById('form-status');
+            const data = Object.fromEntries(new FormData(form).entries());
+            button.disabled = true;
+            status.textContent = 'Sending…';
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/info@showstoppersacademy.org', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email })
+                });
+                const body = await response.json();
+                if (!response.ok || body.success === false || body.success === 'false') {
+                    throw new Error(body.message || 'Send failed');
+                }
+                form.classList.add('hidden');
+                status.textContent = 'Received. A Show Stoppers staff member will follow up at ' + data.Email + '.';
+            } catch (error) {
+                button.disabled = false;
+                status.textContent = 'We could not send that just now. Email info@showstoppersacademy.org with your team details and we will register you.';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -80,7 +80,7 @@
                 const response = await fetch('https://formsubmit.co/ajax/flynnabe@gmail.com', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email })
+                    body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email, _cc: 'info@showstoppersacademy.org' })
                 });
                 const body = await response.json();
                 emailed = response.ok && body.success !== false && body.success !== 'false';

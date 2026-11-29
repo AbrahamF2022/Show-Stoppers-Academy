@@ -82,7 +82,7 @@
             window.recordHolidaySubmission({ form: 'media', ...data });
             let emailed = false;
             try {
-                const response = await fetch('https://formsubmit.co/ajax/info@showstoppersacademy.org', {
+                const response = await fetch('https://formsubmit.co/ajax/flynnabe@gmail.com', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email })
@@ -94,7 +94,7 @@
             }
             if (!emailed && !window.HOLIDAY_SHEETS_URL) {
                 button.disabled = false;
-                status.textContent = 'We could not send that just now. Email info@showstoppersacademy.org and we will set up your pass.';
+                status.textContent = 'We could not send that just now. Email flynnabe@gmail.com and we will set up your pass.';
                 return;
             }
             form.classList.add('hidden');

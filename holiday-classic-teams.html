@@ -74,6 +74,8 @@
             const data = Object.fromEntries(new FormData(form).entries());
             button.disabled = true;
             status.textContent = 'Sending…';
+            window.recordHolidaySubmission({ form: 'teams', ...data });
+            let emailed = false;
             try {
                 const response = await fetch('https://formsubmit.co/ajax/info@showstoppersacademy.org', {
                     method: 'POST',
@@ -81,16 +83,17 @@
                     body: JSON.stringify({ ...data, _template: 'table', _captcha: 'false', _replyto: data.Email })
                 });
                 const body = await response.json();
-                if (!response.ok || body.success === false || body.success === 'false') {
-                    throw new Error(body.message || 'Send failed');
-                }
-                window.recordHolidaySubmission({ form: 'teams', ...data });
-                form.classList.add('hidden');
-                status.textContent = 'Received. A Show Stoppers staff member will follow up at ' + data.Email + '.';
+                emailed = response.ok && body.success !== false && body.success !== 'false';
             } catch (error) {
+                emailed = false;
+            }
+            if (!emailed && !window.HOLIDAY_SHEETS_URL) {
                 button.disabled = false;
                 status.textContent = 'We could not send that just now. Email info@showstoppersacademy.org with your team details and we will register you.';
+                return;
             }
+            form.classList.add('hidden');
+            status.textContent = 'Received. A Show Stoppers staff member will follow up at ' + data.Email + '.';
         });
     </script>
 </body>

@@ -64,6 +64,7 @@
         </form>
         <p id="form-status" class="mt-4 text-gray-700" role="status"></p>
     </main>
+    <script src="js/holiday-sheets.js"></script>
     <script>
         document.getElementById('team-form').addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -83,6 +84,7 @@
                 if (!response.ok || body.success === false || body.success === 'false') {
                     throw new Error(body.message || 'Send failed');
                 }
+                window.recordHolidaySubmission({ form: 'teams', ...data });
                 form.classList.add('hidden');
                 status.textContent = 'Received. A Show Stoppers staff member will follow up at ' + data.Email + '.';
             } catch (error) {

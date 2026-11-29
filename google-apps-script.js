@@ -3,7 +3,7 @@
 
 // Configuration
 const CONFIG = {
-  SHEET_ID: 'YOUR_GOOGLE_SHEET_ID', // Replace with your actual Google Sheet ID
+  SHEET_ID: '1hzopaoRMrS7xxEfmIv_Xaho1Txht-YDoHo2isuBLKl4',
   CONTACT_SHEET_NAME: 'Contact Submissions',
   REGISTRATION_SHEET_NAME: 'Program Registrations',
   EMAIL_NOTIFICATIONS: {
@@ -16,6 +16,14 @@ const CONFIG = {
 // Main function to handle all form submissions
 function doPost(e) {
   try {
+    if (e.parameter && e.parameter.payload) {
+      const holiday = JSON.parse(e.parameter.payload);
+      const result = submitHolidayForm(holiday);
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: true, result: result }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     const data = JSON.parse(e.postData.contents);
     const action = data.action;
     const formData = data.data;
@@ -168,9 +176,60 @@ function submitRegistrationForm(data) {
   };
 }
 
+// Holiday Classic team and media registrations from the public forms.
+function submitHolidayForm(data) {
+  const sheetName = data.form === 'media' ? 'Holiday Classic Media' : 'Holiday Classic Teams';
+  const fields = {};
+  Object.keys(data).forEach((key) => {
+    if (key === 'form' || key.indexOf('_') === 0) return;
+    fields[key] = data[key];
+  });
+  appendSubmission(sheetName, fields);
+  return { message: 'Saved to ' + sheetName, timestamp: new Date() };
+}
+
+function appendSubmission(sheetName, fields) {
+  const sheet = getOrCreateSheet(sheetName);
+  const names = Object.keys(fields);
+  let headers;
+
+  if (sheet.getLastRow() === 0) {
+    headers = ['Timestamp'].concat(names);
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setBackground('#dc2626');
+    headerRange.setFontColor('#ffffff');
+    headerRange.setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  } else {
+    headers = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
+    names.forEach((name) => {
+      if (headers.indexOf(name) === -1) {
+        headers.push(name);
+        sheet.getRange(1, headers.length).setValue(name);
+      }
+    });
+  }
+
+  const row = headers.map((header, index) => {
+    if (index === 0 && header === 'Timestamp') return new Date();
+    const value = fields[header] == null ? '' : String(fields[header]);
+    return /^[=+\-@]/.test(value) ? "'" + value : value;
+  });
+  sheet.appendRow(row);
+  sheet.autoResizeColumns(1, row.length);
+}
+
+function openSpreadsheet() {
+  if (CONFIG.SHEET_ID && CONFIG.SHEET_ID !== 'YOUR_GOOGLE_SHEET_ID') {
+    return SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
 // Get or create a sheet with the specified name
 function getOrCreateSheet(sheetName) {
-  const spreadsheet = SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  const spreadsheet = openSpreadsheet();
   let sheet = spreadsheet.getSheetByName(sheetName);
   
   if (!sheet) {

@@ -22,8 +22,14 @@
 <body class="font-sans text-gray-900 bg-gray-50">
     <header class="bg-white border-b border-gray-200">
         <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/index.html" class="font-display font-bold text-lg">Show Stoppers Academy</a>
-            <a href="/holiday-classic-teams.html" class="text-sm font-semibold text-primary-700">Team registration</a>
+            <a href="/index.html" class="flex items-center gap-3">
+                <img src="logo.png" alt="Show Stoppers Academy Logo" class="w-10 h-10 object-contain">
+                <span class="font-display font-bold text-lg">Show Stoppers Academy</span>
+            </a>
+            <div class="flex items-center gap-5">
+                <a href="/programs.html#holiday-showcase-registration" class="hidden sm:inline text-sm font-semibold text-gray-600 hover:text-gray-900">Event details</a>
+                <a href="/holiday-classic-teams.html" class="text-sm font-semibold text-primary-700 hover:text-primary-800">Team registration &rarr;</a>
+            </div>
         </div>
     </header>
     <main class="max-w-3xl mx-auto px-4 py-10">
@@ -64,6 +70,12 @@
         </form>
         <p id="form-status" class="mt-4 text-gray-700" role="status"></p>
     </main>
+    <footer class="border-t border-gray-200 bg-white">
+        <div class="max-w-3xl mx-auto px-4 py-6 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-sm text-gray-500">
+            <p>Questions? <a href="tel:6462837148" class="font-semibold text-gray-700 hover:text-primary-700">(646) 283-7148</a> &middot; <a href="mailto:info@showstoppersacademy.org" class="font-semibold text-gray-700 hover:text-primary-700">info@showstoppersacademy.org</a></p>
+            <a href="/index.html" class="font-semibold text-gray-700 hover:text-primary-700">&larr; Back to site</a>
+        </div>
+    </footer>
     <script src="js/holiday-sheets.js"></script>
     <script>
         document.getElementById('media-form').addEventListener('submit', async (event) => {

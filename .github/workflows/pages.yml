@@ -40,8 +40,8 @@ jobs:
             --exclude '*.pdf' \
             ./ _site/
           # Keep the one gallery video used on the site
-          if [ -f Showstoppersvid.mov ]; then
-            cp -f Showstoppersvid.mov _site/
+          if [ -f Showstoppersvid.mp4 ]; then
+            cp -f Showstoppersvid.mp4 _site/
           fi
           echo "Site package size:"
           du -sh _site

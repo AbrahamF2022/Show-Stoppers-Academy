@@ -206,48 +206,53 @@ class GlitchEffect {
     }
 }
 
-// Initialize all effects when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize particle system
-    const particleContainer = document.getElementById('particles-container');
-    if (particleContainer) {
-        new ParticleSystem(particleContainer);
-    }
-    
-    // Initialize magnetic effects on buttons
-    document.querySelectorAll('a, button').forEach(element => {
-        new MagneticEffect(element);
+// Sections rise into place as they come on screen, instead of appearing all at once.
+function initLoadIn() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const pieces = [];
+    document.querySelectorAll('section').forEach(section => {
+        if (section.closest('footer, nav')) return;
+        const root = section.querySelector(':scope > [class*="max-w-"]');
+        if (!root) return;
+
+        const heading = root.querySelector(':scope > .text-center');
+        const grid = root.querySelector(':scope > .grid');
+        if (heading) pieces.push(heading);
+        if (grid) {
+            [...grid.children].forEach(child => {
+                if (child.classList.contains('absolute')) return;
+                const inner = [...child.children];
+                const sequenced = child.tagName !== 'IMG' && inner.length > 1 && inner.length <= 8 && inner.some(node => node.tagName === 'H1');
+                if (sequenced) pieces.push(...inner);
+                else pieces.push(child);
+            });
+            return;
+        }
+        const copy = [...root.children].filter(child => !child.classList.contains('absolute'));
+        if (copy.length > 1 && copy.length <= 6) pieces.push(...copy);
+        else pieces.push(root);
     });
-    
-    // Initialize scroll animations
-    new ScrollAnimations();
-    
-    // Initialize parallax effect
-    new ParallaxEffect();
-    
-    // Add glitch effect to main title (subtle)
-    const mainTitle = document.querySelector('h1');
-    if (mainTitle) {
-        new GlitchEffect(mainTitle);
-    }
-    
-    // Add hover sound effects (optional)
-    document.querySelectorAll('a, button').forEach(element => {
-        element.addEventListener('mouseenter', () => {
-            // Subtle hover effect
-            element.style.filter = 'brightness(1.1)';
+
+    const seen = new Set();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
         });
-        
-        element.addEventListener('mouseleave', () => {
-            element.style.filter = 'brightness(1)';
-        });
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+
+    pieces.forEach((element, index) => {
+        if (seen.has(element)) return;
+        seen.add(element);
+        element.classList.add('reveal');
+        element.style.transitionDelay = (index % 4) * 90 + 'ms';
+        observer.observe(element);
     });
-    
-    // Add loading animation
-    window.addEventListener('load', () => {
-        document.body.classList.add('loaded');
-    });
-});
+}
+
+initLoadIn();
 
 // Performance optimization for mobile
 if (window.innerWidth < 768) {

@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link href="css/dynamic-effects.css" rel="stylesheet">
+
+    <script>document.documentElement.classList.add("js-reveal")</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Show Stoppers Academy Guidelines and Commitment Handbook - Comprehensive program guidelines, policies, and commitments for students, families, and staff.">
@@ -57,6 +61,7 @@
             background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
         }
     </style>
+    <script src="js/dynamic-effects.js" defer></script>
 </head>
 <body class="font-sans text-gray-900 bg-gray-50">
     <!-- Navigation -->
@@ -66,7 +71,7 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0">
                     <a href="/index.html" class="flex items-center space-x-3">
-                        <img src="PIC.png" alt="Show Stoppers Academy Logo" class="w-10 h-10 rounded-full object-cover shadow-lg">
+                        <img src="logo.png" alt="Show Stoppers Academy Logo" class="w-11 h-11 object-contain">
                         <span class="font-display font-bold text-xl text-gray-900">Show Stoppers Academy</span>
                     </a>
                 </div>
@@ -83,15 +88,20 @@
 
     <!-- Main Content -->
     <div class="pt-16">
-        <!-- Hero Section -->
-        <section class="hero-bg py-20">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h1 class="font-display font-bold text-4xl lg:text-5xl text-white mb-6">Guidelines & Commitment Handbook</h1>
-                <p class="text-xl text-gray-100 max-w-3xl mx-auto">Comprehensive program guidelines, policies, and commitments for students, families, and staff.</p>
-            </div>
-        </section>
+<!-- Page header -->
+    <section class="relative overflow-hidden pt-24 pb-16" style="clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-800 to-primary-600"></div>
+        <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.28), transparent 32%), radial-gradient(circle at 88% 0%, rgba(251,191,36,0.55), transparent 30%);"></div>
+        <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px); background-size: 52px 52px;"></div>
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-secondary-200">Show Stoppers Academy</p>
+            <h1 class="mt-4 font-display font-bold text-4xl sm:text-5xl text-white leading-tight">Guidelines & Commitment Handbook</h1>
+            <p class="mt-4 text-lg text-white/90 max-w-2xl mx-auto">Comprehensive program guidelines, policies, and commitments for students, families, and staff.</p>
+        </div>
+    </section>
 
-        <!-- Handbook Content -->
+
+<!-- Handbook Content -->
         <section class="py-20">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ activeSection: 'overview' }">
                 <!-- Table of Contents -->
@@ -260,25 +270,60 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-accent-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="flex items-center justify-center space-x-2 mb-4">
-                <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center">
-                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
+    <footer class="bg-gray-950 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <a href="/index.html" class="inline-flex items-center gap-3 mb-4">
+                        <img src="logo.png" alt="Show Stoppers Academy logo" class="w-12 h-12 object-contain">
+                        <span class="font-display font-bold text-xl text-white">Show Stoppers Academy</span>
+                    </a>
+                    <p class="text-sm leading-relaxed text-gray-400 max-w-xs mb-6">Empowering youth for a brighter tomorrow through sports and education.</p>
+                    <a href="https://www.instagram.com/showstoppers_academy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        @showstoppers_academy
+                    </a>
                 </div>
-                <span class="font-display font-bold text-xl">Show Stoppers Academy</span>
+                <div class="lg:col-span-2">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Explore</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="/about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="/programs.html" class="text-gray-400 hover:text-white transition-colors">Programs</a></li>
+                        <li><a href="/portfolio-item.html" class="text-gray-400 hover:text-white transition-colors">Gallery</a></li>
+                        <li><a href="/faq.html" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Programs</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/programs.html#holiday-showcase-registration" class="text-gray-400 hover:text-white transition-colors">Holiday Classic</a></li>
+                        <li><a href="/programs.html#rise-grind" class="text-gray-400 hover:text-white transition-colors">Rise &amp; Grind Development</a></li>
+                        <li><a href="/programs.html#education" class="text-gray-400 hover:text-white transition-colors">Educational Programs</a></li>
+                        <li><a href="/holiday-classic-teams.html" class="text-gray-400 hover:text-white transition-colors">Register a Team</a></li>
+                        <li><a href="/holiday-classic-media.html" class="text-gray-400 hover:text-white transition-colors">Media Pass</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Get In Touch</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="tel:6462837148" class="text-gray-400 hover:text-white transition-colors">(646) 283-7148</a></li>
+                        <li><a href="mailto:info@showstoppersacademy.org" class="text-gray-400 hover:text-white transition-colors break-all">info@showstoppersacademy.org</a></li>
+                        <li class="text-gray-400">New York, NY</li>
+                    </ul>
+                    <a href="/pricing.html" class="mt-6 inline-flex items-center bg-secondary-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-700 transition-colors">Support Our Mission</a>
+                </div>
             </div>
-            <p class="text-gray-400">&copy; 2026 Show Stoppers Academy. All rights reserved.</p>
+            <div class="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-gray-500">
+                <p>&copy; 2026 Show Stoppers Academy. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="/guidelines-handbook.html" class="hover:text-white transition-colors">Handbook</a>
+                    <a href="/contact.html" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- TypeScript Components -->
-    <script type="module">
-        import { throttle } from './src/utils/index.js';
 
-        console.log('Guidelines handbook loaded successfully! 🚀');
-    </script>
 </body>
 </html>

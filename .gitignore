@@ -39,6 +39,7 @@ yarn-error.log*
 *.MOV
 *.mov
 !Showstoppersvid.mov
+!Showstoppersvid.mp4
 *.HEIC
 *.heic
 *.pdf

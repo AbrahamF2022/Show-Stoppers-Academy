@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>document.documentElement.classList.add("js-reveal")</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="View our gallery showcasing Show Stoppers Academy programs, events, and community moments. See the impact we're making in youth development.">
@@ -69,62 +71,59 @@
             50% { transform: translateY(-20px); }
         }
     </style>
+    <script src="js/dynamic-effects.js" defer></script>
 </head>
 <body class="font-sans text-gray-900 bg-white">
     <!-- Navigation -->
-    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" x-data="{ mobileMenuOpen: false, scrolled: false }" x-init="
-        window.addEventListener('scroll', () => {
-            scrolled = window.scrollY > 100;
-        });
-    " :class="scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'">
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200" x-data="{ mobileMenuOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+            <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
                 <div class="flex-shrink-0">
                     <a href="/index.html" class="flex items-center space-x-3">
-                        <img src="PIC.png" alt="Show Stoppers Academy Logo" class="w-10 h-10 rounded-full object-cover shadow-lg">
+                        <img src="logo.png" alt="Show Stoppers Academy Logo" class="w-12 h-12 object-contain">
                         <span class="font-display font-bold text-xl text-gray-900">Show Stoppers Academy</span>
                     </a>
                 </div>
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="/index.html" class="nav-link text-gray-900 hover:text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-full text-base font-semibold transition-colors">Home</a>
-                        <a href="/about.html" class="nav-link text-gray-900 hover:text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-full text-base font-semibold transition-colors">About</a>
-                        <div class="relative group">
-                            <a href="/programs.html" class="nav-link flex items-center text-gray-900 hover:text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-full text-base font-semibold transition-colors">
+                <div class="hidden md:flex items-center gap-3">
+                    <div class="flex items-center rounded-full bg-gray-100 p-1">
+                        <a href="/index.html" class="rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-white hover:text-primary-700 hover:shadow-sm transition-all">Home</a>
+                        <a href="/about.html" class="rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-white hover:text-primary-700 hover:shadow-sm transition-all">About</a>
+                        <div class="relative group self-stretch flex items-center">
+                            <a href="/programs.html" class="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-white hover:text-primary-700 hover:shadow-sm transition-all">
                                 <span>Programs</span>
-                                <svg class="w-4 h-4 ml-2 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </a>
-                            <div class="absolute left-0 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 pointer-events-none transform translate-y-2 transition-all duration-200 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 z-50">
-                                <div class="py-4 space-y-1">
-                                    <a href="/programs.html#thanksgiving-camp" class="block px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        Thanksgiving Camp
+                            <div class="absolute left-0 right-0 top-full h-4"></div>
+                            <div class="absolute left-0 top-full z-50 pt-3 w-72 opacity-0 invisible group-hover:visible group-hover:opacity-100 transition-opacity duration-150">
+                                <div class="bg-white rounded-2xl shadow-xl border border-gray-100 py-2 overflow-hidden">
+                                    <a href="/programs.html#holiday-showcase-registration" class="block px-5 py-3 hover:bg-primary-50 transition-colors">
+                                        <span class="block text-sm font-semibold text-gray-900">Holiday Classic</span>
+                                        <span class="block text-xs text-gray-500 mt-0.5">Dec 26&ndash;28 &middot; Registration open</span>
                                     </a>
-                                    <a href="/programs.html#rise-grind" class="block px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        Rise &amp; Grind Player Development
+                                    <a href="/programs.html#rise-grind" class="block px-5 py-3 hover:bg-primary-50 transition-colors">
+                                        <span class="block text-sm font-semibold text-gray-900">Rise &amp; Grind Player Development</span>
+                                        <span class="block text-xs text-gray-500 mt-0.5">Basketball skill and character training</span>
                                     </a>
-                                    <a href="/programs.html#holiday-showcase-registration" class="block px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        Holiday Showcase Registration
+                                    <a href="/programs.html#education" class="block px-5 py-3 hover:bg-primary-50 transition-colors">
+                                        <span class="block text-sm font-semibold text-gray-900">Educational Programs</span>
+                                        <span class="block text-xs text-gray-500 mt-0.5">Financial literacy, wellness, leadership</span>
                                     </a>
-                                    <a href="/programs.html#education" class="block px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        Educational Programs
-                                    </a>
-                                    <a href="/registration.html" class="block px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        Program Registration
-                                    </a>
+                                    <div class="my-2 border-t border-gray-100"></div>
+                                    <a href="/holiday-classic-teams.html" class="block px-5 py-2.5 text-sm font-semibold text-primary-600 hover:bg-primary-50 transition-colors">Register a Team &rarr;</a>
+                                    <a href="/holiday-classic-media.html" class="block px-5 py-2.5 text-sm font-semibold text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">Request a Media Pass &rarr;</a>
                                 </div>
                             </div>
                         </div>
-                        <a href="/portfolio-item.html" class="nav-link bg-primary-600 text-white px-4 py-2 rounded-full text-base font-semibold transition-colors">Gallery</a>
-                        <a href="/contact.html" class="nav-link text-gray-900 hover:text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-full text-base font-semibold transition-colors">Contact</a>
-                        <a href="/shop.html" class="nav-link text-gray-900 hover:text-primary-600 hover:bg-primary-50 px-4 py-2 rounded-full text-base font-semibold transition-colors">Shop</a>
-                        <a href="/pricing.html" class="bg-secondary-600 text-white px-4 py-2 rounded-full text-base font-semibold hover:bg-secondary-700 transition-colors">Donate</a>
+                        <a href="/portfolio-item.html" class="rounded-full px-4 py-2 text-sm font-semibold bg-white text-primary-700 shadow-sm">Gallery</a>
+                        <a href="/contact.html" class="rounded-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-white hover:text-primary-700 hover:shadow-sm transition-all">Contact</a>
+                        </div>
+                        <a href="/pricing.html" class="bg-secondary-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm hover:bg-secondary-700 transition-colors">Donate</a>
                     </div>
-                </div>
                 
                 <!-- Mobile menu button -->
                 <div class="md:hidden">
@@ -138,54 +137,38 @@
         </div>
         
         <!-- Mobile Navigation -->
-        <div id="mobile-menu" x-show="mobileMenuOpen" x-transition class="md:hidden bg-white shadow-lg">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="/index.html" class="block px-3 py-2 text-gray-900 hover:text-primary-600">Home</a>
-                <a href="/about.html" class="block px-3 py-2 text-gray-900 hover:text-primary-600">About</a>
-                <div class="px-3 py-2 rounded-lg bg-white border border-gray-100">
-                    <a href="/programs.html" class="block text-gray-900 font-semibold border-b border-gray-200 pb-2">Programs Overview</a>
-                    <div class="pt-2 space-y-1 text-sm text-gray-700">
-                        <a href="/programs.html#thanksgiving-camp" class="block hover:text-primary-600 font-medium">• Thanksgiving Camp</a>
-                        <a href="/programs.html#rise-grind" class="block hover:text-primary-600 font-medium">• Rise &amp; Grind Player Development</a>
-                        <a href="/programs.html#holiday-showcase-registration" class="block hover:text-primary-600 font-medium">• Holiday Showcase Registration</a>
-                        <a href="/programs.html#education" class="block hover:text-primary-600 font-medium">• Educational Programs</a>
-                        <a href="/registration.html" class="block hover:text-primary-600 font-medium">• Program Registration</a>
-                    </div>
+        <div id="mobile-menu" x-show="mobileMenuOpen" x-transition class="md:hidden border-t border-gray-100 bg-white shadow-lg">
+            <div class="px-4 py-4 space-y-1">
+                <a href="/index.html" class="block px-3 py-2.5 rounded-lg font-semibold text-gray-900 hover:bg-gray-50 hover:text-primary-600">Home</a>
+                <a href="/about.html" class="block px-3 py-2.5 rounded-lg font-semibold text-gray-900 hover:bg-gray-50 hover:text-primary-600">About</a>
+                <a href="/programs.html" class="block px-3 py-2.5 rounded-lg font-semibold text-gray-900 hover:bg-gray-50 hover:text-primary-600">Programs</a>
+                <div class="ml-3 border-l-2 border-gray-100 pl-3 space-y-0.5">
+                    <a href="/programs.html#holiday-showcase-registration" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-600">Holiday Classic</a>
+                    <a href="/programs.html#rise-grind" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-600">Rise &amp; Grind Player Development</a>
+                    <a href="/programs.html#education" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-primary-600">Educational Programs</a>
+                    <a href="/holiday-classic-teams.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-primary-600 hover:bg-primary-50">Register a Team &rarr;</a>
                 </div>
-                <a href="/portfolio-item.html" class="block px-3 py-2 text-primary-600">Gallery</a>
-                <a href="/contact.html" class="block px-3 py-2 text-gray-900 hover:text-primary-600">Contact</a>
-                <a href="/shop.html" class="block px-3 py-2 text-gray-900 hover:text-primary-600">Shop</a>
-                <a href="/pricing.html" class="block px-3 py-2 bg-primary-600 text-white rounded-lg mx-3 text-center">Donate</a>
-                </div>
+                <a href="/portfolio-item.html" class="block px-3 py-2.5 rounded-lg font-semibold bg-primary-50 text-primary-700">Gallery</a>
+                <a href="/contact.html" class="block px-3 py-2.5 rounded-lg font-semibold text-gray-900 hover:bg-gray-50 hover:text-primary-600">Contact</a>
+                <a href="/pricing.html" class="block mt-3 text-center bg-secondary-600 text-white px-4 py-3 rounded-xl font-semibold hover:bg-secondary-700 transition-colors">Donate</a>
             </div>
-        </nav>
-       
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-[60vh] flex items-center relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            
-            <h1 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white mb-6 animate-text-glow" data-animate="fade" data-delay="200">
-                <span class="bg-gradient-to-r from-white via-primary-200 to-secondary-200 bg-clip-text text-transparent animate-gradient-x">
-                    Gallery
-                </span>
-            </h1>
-            <p class="text-sm sm:text-base md:text-lg lg:text-xl text-gray-100 max-w-3xl mx-auto animate-fade-in-up px-4" data-animate="fade" data-delay="300">
-                <span class="inline-block animate-typewriter">
-                    Moments that define our mission
-                </span>
-            </p>
-            
         </div>
-        
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-            </svg>
+    </nav>
+       
+<!-- Page header -->
+    <section class="relative overflow-hidden pt-32 pb-20" style="clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-800 to-primary-600"></div>
+        <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.28), transparent 32%), radial-gradient(circle at 88% 0%, rgba(251,191,36,0.55), transparent 30%);"></div>
+        <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px); background-size: 52px 52px;"></div>
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-secondary-200">Show Stoppers Academy</p>
+            <h1 class="mt-4 font-display font-bold text-5xl sm:text-6xl text-white leading-tight">Gallery</h1>
+            <p class="mt-4 text-lg text-white/90 max-w-2xl mx-auto">Moments that define our mission</p>
         </div>
     </section>
 
-    <!-- Gallery Filter -->
+
+<!-- Gallery Filter -->
     <section class="py-6 sm:py-8 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
         <!-- Background Elements -->
         <div class="absolute inset-0 overflow-hidden">
@@ -222,10 +205,8 @@
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center mb-12 sm:mb-16" data-animate="fade" data-delay="200">
-                <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-4 px-4 animate-text-glow">
-                    <span class="bg-gradient-to-r from-gray-900 via-primary-600 to-secondary-600 bg-clip-text text-transparent">
-                        Moments That Matter
-                    </span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 mb-4 px-4">
+                    Moments That Matter
                 </h2>
                 <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4 animate-fade-in-up">Every photo tells a story of growth, achievement, and community spirit.</p>
             </div>
@@ -233,8 +214,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6" data-stagger data-stagger-delay="100">
                 <!-- Gallery Item 1 -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('Poster1.JPEG', 'Fundraiser Gala Flyer')">
-                    <div class="relative overflow-hidden rounded-xl sm:rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100 active:scale-95 sm:active:scale-100">
-                        <img src="Poster1.JPEG" alt="Fundraiser Gala Flyer" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                    <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100 bg-black">
+                        <img src="Poster1.JPEG" alt="Fundraiser Gala Flyer" class="w-full aspect-square object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Fundraiser Gala</h3>
@@ -247,7 +228,7 @@
                 <!-- Gallery Item 3 -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('Poster3.JPEG', 'Springbreak Shootout Flyer')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100 bg-black">
-                        <img src="Poster3.JPEG" alt="Showstoppers Academy Springbreak Shootout flyer, April 22 to April 26 at Wadleigh Secondary School" class="w-full h-80 sm:h-96 object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <img src="Poster3.JPEG" alt="Showstoppers Academy Springbreak Shootout flyer, April 22 to April 26 at Wadleigh Secondary School" class="w-full aspect-square object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Springbreak Shootout</h3>
@@ -260,7 +241,7 @@
                 <!-- Gallery Item 4 -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('holiday-classic.jpg', 'Holiday Classic Flyer')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100 bg-black">
-                        <img src="holiday-classic.jpg" alt="4th Annual Holiday Classic flyer" class="w-full h-80 sm:h-96 object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        <img src="holiday-classic.jpg" alt="4th Annual Holiday Classic flyer" class="w-full aspect-square object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Holiday Classic</h3>
@@ -273,7 +254,7 @@
                 <!-- Additional Gallery Items -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_0368.JPEG', 'Tri-State Classic Champions')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_0368.JPEG" alt="Tri-State Classic Champions" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_0368.JPEG" alt="Tri-State Classic Champions" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Championship Victory</h3>
@@ -285,7 +266,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_2682.jpeg', 'Community Outreach Day')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_2682.jpeg" alt="Community Outreach Day" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_2682.jpeg" alt="Community Outreach Day" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Outreach</h3>
@@ -297,7 +278,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3142.jpeg', 'Team Strategy Session')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3142.jpeg" alt="Team Strategy Session" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3142.jpeg" alt="Team Strategy Session" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Strategy Session</h3>
@@ -309,7 +290,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3143.jpeg', 'Leadership Workshop')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3143.jpeg" alt="Leadership Workshop" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3143.jpeg" alt="Leadership Workshop" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Leadership Workshop</h3>
@@ -321,7 +302,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3144.jpeg', 'Team Film Review')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3144.jpeg" alt="Team Film Review" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3144.jpeg" alt="Team Film Review" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Film Room Focus</h3>
@@ -333,7 +314,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3145.jpeg', 'Team Huddle')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3145.jpeg" alt="Team Huddle" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3145.jpeg" alt="Team Huddle" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Team Huddle</h3>
@@ -345,7 +326,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3148.jpeg', 'Players Lounge')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3148.jpeg" alt="Players Lounge" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3148.jpeg" alt="Players Lounge" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Team Lounge</h3>
@@ -357,7 +338,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="events" onclick="openLightbox('IMG_3149.jpeg', 'Game Plan Discussion')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="IMG_3149.jpeg" alt="Game Plan Discussion" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="IMG_3149.jpeg" alt="Game Plan Discussion" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Game Plan Review</h3>
@@ -369,7 +350,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA1.jpg', 'Youth Development Program')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA1.jpg" alt="Youth Development Program" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA1.jpg" alt="Youth Development Program" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -381,7 +362,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA2.jpg', 'Sports Tournament')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA2.jpg" alt="Sports Tournament" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA2.jpg" alt="Sports Tournament" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Sports Tournament</h3>
@@ -393,7 +374,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA3.jpg', 'Community Service')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA3.jpg" alt="Community Service" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA3.jpg" alt="Community Service" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Service</h3>
@@ -405,7 +386,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA4.jpg', 'Leadership Training')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA4.jpg" alt="Leadership Training" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA4.jpg" alt="Leadership Training" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Leadership Training</h3>
@@ -418,7 +399,7 @@
                 <!-- Additional SSSA Photos -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA5.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA5.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA5.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -430,7 +411,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA6.jpg', 'Community Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA6.jpg" alt="Community Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA6.jpg" alt="Community Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Activities</h3>
@@ -442,7 +423,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA7.jpg', 'Program Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA7.jpg" alt="Program Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA7.jpg" alt="Program Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Program Activities</h3>
@@ -454,7 +435,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA8.jpg', 'Youth Engagement')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA8.jpg" alt="Youth Engagement" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA8.jpg" alt="Youth Engagement" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Engagement</h3>
@@ -466,7 +447,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA9.jpg', 'Community Building')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA9.jpg" alt="Community Building" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA9.jpg" alt="Community Building" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Building</h3>
@@ -478,7 +459,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA10.jpg', 'Educational Programs')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA10.jpg" alt="Educational Programs" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA10.jpg" alt="Educational Programs" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Educational Programs</h3>
@@ -490,7 +471,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA11.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA11.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA11.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -502,7 +483,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA12.jpg', 'Community Events')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA12.jpg" alt="Community Events" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA12.jpg" alt="Community Events" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Events</h3>
@@ -514,7 +495,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA13.jpg', 'Program Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA13.jpg" alt="Program Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA13.jpg" alt="Program Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Program Activities</h3>
@@ -526,7 +507,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA14.jpg', 'Youth Engagement')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA14.jpg" alt="Youth Engagement" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA14.jpg" alt="Youth Engagement" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Engagement</h3>
@@ -538,7 +519,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA15.jpg', 'Community Service')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA15.jpg" alt="Community Service" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA15.jpg" alt="Community Service" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Service</h3>
@@ -550,7 +531,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA16.jpg', 'Educational Workshops')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA16.jpg" alt="Educational Workshops" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA16.jpg" alt="Educational Workshops" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Educational Workshops</h3>
@@ -562,7 +543,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA17.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA17.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA17.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -574,7 +555,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA18.jpg', 'Community Building')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA18.jpg" alt="Community Building" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA18.jpg" alt="Community Building" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Building</h3>
@@ -586,7 +567,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA19.jpg', 'Program Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA19.jpg" alt="Program Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA19.jpg" alt="Program Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Program Activities</h3>
@@ -598,7 +579,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA20.jpg', 'Youth Engagement')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA20.jpg" alt="Youth Engagement" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA20.jpg" alt="Youth Engagement" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Engagement</h3>
@@ -610,7 +591,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA21.jpg', 'Community Events')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA21.jpg" alt="Community Events" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA21.jpg" alt="Community Events" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Events</h3>
@@ -622,7 +603,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA22.jpg', 'Educational Programs')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA22.jpg" alt="Educational Programs" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA22.jpg" alt="Educational Programs" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Educational Programs</h3>
@@ -634,7 +615,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA23.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA23.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA23.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -646,7 +627,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA24.jpg', 'Community Service')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA24.jpg" alt="Community Service" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA24.jpg" alt="Community Service" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Service</h3>
@@ -658,7 +639,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA25.jpg', 'Program Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA25.jpg" alt="Program Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA25.jpg" alt="Program Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Program Activities</h3>
@@ -670,7 +651,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA26.jpg', 'Youth Engagement')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA26.jpg" alt="Youth Engagement" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA26.jpg" alt="Youth Engagement" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Engagement</h3>
@@ -682,7 +663,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA27.jpg', 'Community Building')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA27.jpg" alt="Community Building" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA27.jpg" alt="Community Building" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Building</h3>
@@ -694,7 +675,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA28.jpg', 'Educational Workshops')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA28.jpg" alt="Educational Workshops" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA28.jpg" alt="Educational Workshops" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Educational Workshops</h3>
@@ -706,7 +687,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA29.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA29.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA29.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -718,7 +699,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSSA30.jpg', 'Community Events')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSSA30.jpg" alt="Community Events" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSSA30.jpg" alt="Community Events" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Events</h3>
@@ -731,7 +712,7 @@
                 <!-- SSA Photos -->
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA1.jpg', 'Academy Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA1.jpg" alt="Academy Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA1.jpg" alt="Academy Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Academy Activities</h3>
@@ -743,7 +724,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA2.jpg', 'Youth Programs')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA2.jpg" alt="Youth Programs" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA2.jpg" alt="Youth Programs" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Programs</h3>
@@ -755,7 +736,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA3.jpg', 'Community Engagement')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA3.jpg" alt="Community Engagement" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA3.jpg" alt="Community Engagement" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Community Engagement</h3>
@@ -767,7 +748,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA4.jpg', 'Program Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA4.jpg" alt="Program Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA4.jpg" alt="Program Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Program Development</h3>
@@ -779,7 +760,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA5 (1) (1).jpg', 'Academy Activities')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA5 (1) (1).jpg" alt="Academy Activities" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA5 (1) (1).jpg" alt="Academy Activities" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Academy Activities</h3>
@@ -791,7 +772,7 @@
 
                 <div class="group cursor-pointer" data-stagger-item data-animate="fade" data-category="photos" onclick="openLightbox('SSA6.jpg', 'Youth Development')">
                     <div class="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 active:scale-95 sm:active:scale-100">
-                        <img src="SSA6.jpg" alt="Youth Development" class="w-full h-48 sm:h-64 object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                        <img src="SSA6.jpg" alt="Youth Development" class="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                             <div class="p-4 sm:p-6 text-white">
                                 <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Youth Development</h3>
@@ -819,8 +800,8 @@
             </div>
             
             <div class="relative rounded-3xl overflow-hidden shadow-2xl" data-animate="fade" data-delay="300">
-                <video controls class="w-full h-auto" poster="assets/video-poster.jpg">
-                    <source src="Showstoppersvid.mov" type="video/mp4">
+                <video controls playsinline preload="metadata" class="w-full h-auto bg-black" poster="assets/video-poster.jpg">
+                    <source src="Showstoppersvid.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
             </div>
@@ -833,9 +814,9 @@
             <h2 class="font-display font-bold text-3xl lg:text-4xl mb-6" data-animate="fade" data-delay="200">Be Part of Our Story</h2>
             <p class="text-xl mb-8 text-gray-100" data-animate="fade" data-delay="300">Join our community and help us capture more moments of growth and achievement.</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center" data-animate="fade" data-delay="400">
-                <span class="bg-white/80 text-primary-600/80 px-8 py-4 rounded-full font-semibold cursor-not-allowed">
-                    Registration Coming Soon
-                </span>
+                <a href="/programs.html" class="bg-white text-primary-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    Explore Programs
+                </a>
                 <a href="/contact.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-primary-600 transition-colors">
                     Contact Us
                 </a>
@@ -844,64 +825,56 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Brand -->
-                <div>
-                    <div class="flex items-center space-x-2 mb-4">
-                        <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center">
-                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                            </svg>
-                        </div>
-                        <span class="font-display font-bold text-xl">Show Stoppers Academy</span>
-                    </div>
-                    <p class="text-gray-400 mb-4">Empowering youth for a brighter tomorrow through sports and education.</p>
-                                        <div class="flex space-x-4">
-                        <a href="https://www.instagram.com/showstoppers_academy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-gray-400 hover:text-white transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                        </a>
-                    </div>
-        </div>
-                
-                <!-- Quick Links -->
-                <div>
-                    <h3 class="font-semibold text-lg mb-4">Quick Links</h3>
-                    <ul class="space-y-2">
+    <footer class="bg-gray-950 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <a href="/index.html" class="inline-flex items-center gap-3 mb-4">
+                        <img src="logo.png" alt="Show Stoppers Academy logo" class="w-12 h-12 object-contain">
+                        <span class="font-display font-bold text-xl text-white">Show Stoppers Academy</span>
+                    </a>
+                    <p class="text-sm leading-relaxed text-gray-400 max-w-xs mb-6">Empowering youth for a brighter tomorrow through sports and education.</p>
+                    <a href="https://www.instagram.com/showstoppers_academy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        @showstoppers_academy
+                    </a>
+                </div>
+                <div class="lg:col-span-2">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Explore</h3>
+                    <ul class="space-y-3 text-sm">
                         <li><a href="/index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
                         <li><a href="/about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
                         <li><a href="/programs.html" class="text-gray-400 hover:text-white transition-colors">Programs</a></li>
                         <li><a href="/portfolio-item.html" class="text-gray-400 hover:text-white transition-colors">Gallery</a></li>
-                        <li><a href="/contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="/faq.html" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
                     </ul>
                 </div>
-                
-                <!-- Programs -->
-                <div>
-                    <h3 class="font-semibold text-lg mb-4">Programs</h3>
-                    <ul class="space-y-2">
-                        <li><a href="/registration.html" class="text-gray-400 hover:text-white transition-colors">Rise & Grind Development</a></li>
-                        <li><a href="/programs.html#holiday-showcase" class="text-gray-400 hover:text-white transition-colors">Holiday Showcase</a></li>
-                        <li><a href="/faq.html" class="text-gray-400 hover:text-white transition-colors">Educational Workshops</a></li>
-                        <li><a href="/faq.html" class="text-gray-400 hover:text-white transition-colors">Community Events</a></li>
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Programs</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="/programs.html#holiday-showcase-registration" class="text-gray-400 hover:text-white transition-colors">Holiday Classic</a></li>
+                        <li><a href="/programs.html#rise-grind" class="text-gray-400 hover:text-white transition-colors">Rise &amp; Grind Development</a></li>
+                        <li><a href="/programs.html#education" class="text-gray-400 hover:text-white transition-colors">Educational Programs</a></li>
+                        <li><a href="/holiday-classic-teams.html" class="text-gray-400 hover:text-white transition-colors">Register a Team</a></li>
+                        <li><a href="/holiday-classic-media.html" class="text-gray-400 hover:text-white transition-colors">Media Pass</a></li>
                     </ul>
                 </div>
-                
-                <!-- Get Involved -->
-                <div>
-                    <h3 class="font-semibold text-lg mb-4">Get Involved</h3>
-                    <ul class="space-y-2">
-                        <li><a href="/pricing.html" class="text-gray-400 hover:text-white transition-colors">Donate</a></li>
-                        <li><a href="/contact.html" class="text-gray-400 hover:text-white transition-colors">Volunteer</a></li>
-                        <li><a href="/contact.html" class="text-gray-400 hover:text-white transition-colors">Sponsor</a></li>
-                        <li><a href="/registration.html" class="text-gray-400 hover:text-white transition-colors">Register</a></li>
+                <div class="lg:col-span-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">Get In Touch</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="tel:6462837148" class="text-gray-400 hover:text-white transition-colors">(646) 283-7148</a></li>
+                        <li><a href="mailto:info@showstoppersacademy.org" class="text-gray-400 hover:text-white transition-colors break-all">info@showstoppersacademy.org</a></li>
+                        <li class="text-gray-400">New York, NY</li>
                     </ul>
+                    <a href="/pricing.html" class="mt-6 inline-flex items-center bg-secondary-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-700 transition-colors">Support Our Mission</a>
                 </div>
             </div>
-            
-            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+            <div class="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-gray-500">
                 <p>&copy; 2026 Show Stoppers Academy. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="/guidelines-handbook.html" class="hover:text-white transition-colors">Handbook</a>
+                    <a href="/contact.html" class="hover:text-white transition-colors">Contact</a>
+                </div>
             </div>
         </div>
     </footer>
@@ -976,36 +949,16 @@
         }
     </script>
 
-    <!-- TypeScript Components -->
-    <script type="module">
-        import { Navigation } from './src/components/Navigation.js';
-        import { AnimationController, CounterAnimation } from './src/components/Animations.js';
-        import { throttle, showNotification } from './src/utils/index.js';
-
-        // Initialize components
-        const navigation = new Navigation();
-        const animations = new AnimationController();
-        const counters = new CounterAnimation();
-
-        // Scroll to top functionality
+    <script>
         const scrollToTopBtn = document.getElementById('scroll-to-top');
-        const handleScroll = throttle(() => {
-            if (window.scrollY > 300) {
-                scrollToTopBtn.classList.remove('opacity-0', 'invisible');
-                scrollToTopBtn.classList.add('opacity-100', 'visible');
-            } else {
-                scrollToTopBtn.classList.add('opacity-0', 'invisible');
-                scrollToTopBtn.classList.remove('opacity-100', 'visible');
-            }
-        }, 100);
-
-        window.addEventListener('scroll', handleScroll);
-        
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        console.log('Gallery page loaded successfully! 🚀');
+        if (scrollToTopBtn) {
+            window.addEventListener('scroll', () => {
+                const show = window.scrollY > 300;
+                scrollToTopBtn.classList.toggle('opacity-0', !show);
+                scrollToTopBtn.classList.toggle('invisible', !show);
+            }, { passive: true });
+            scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
     </script>
     </body>
 </html>
